@@ -15,7 +15,13 @@
                 <td>{{ $contact->email }}</td>
                 <td>{{ $contact->contact }}</td>
                 <td><a href="{{ route('contacts.edit', ['contact' => $contact]) }}" >Edit</a></td>
-                <td><button>Delete</button></td>
+                <td>
+                    <form action="{{ route('contacts.destroy', ['contact' => $contact]) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
             </tr>
         @empty
             <tr>
