@@ -1,5 +1,5 @@
 <div>
-    <form>
+    <form action="{{ route('contacts.update', $data) }}" method="POST">
         @csrf
         @method('PUT')
 
@@ -18,6 +18,8 @@
             <input type="text" name="phone" value="{{ $data->contact }}" required />
         </div>
 
-        <button>Save</button>
+        <input type="hidden" name="id" value="{{ $data->id }}" />
+
+        <button type="submit" >Save</button>
     </form>
 </div>
