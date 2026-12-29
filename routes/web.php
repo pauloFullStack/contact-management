@@ -18,4 +18,6 @@ Route::get('/contacts', [ContactController::class, 'index']);
 Route::get('/', [ContactController::class, 'index']);
 Route::get('/contacts/edit/{contact}', [ContactController::class, 'edit'])->name('contacts.edit');
 Route::put('/contacts/edit/{contact}', [ContactController::class, 'update'])->name('contacts.update');
+Route::get('/contacts/create', [ContactController::class, 'create'])->name('contacts.create');
+Route::post('/contacts', [ContactController::class, 'store'])->name('contacts.store');
 
