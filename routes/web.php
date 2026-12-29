@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use \App\Http\Controllers\ContactController;
 
 /*
 |--------------------------------------------------------------------------
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('contacts/index');
-});
+Route::get('/contacts', [ContactController::class, 'index']);
+Route::get('/', [ContactController::class, 'index']);
+Route::get('/contacts/edit/{contact}', [ContactController::class, 'edit'])->name('contacts.edit');
+Route::put('/contacts/edit/{contact}', [ContactController::class, 'update'])->name('contacts.update');
+

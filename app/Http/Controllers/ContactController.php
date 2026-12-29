@@ -13,7 +13,9 @@ class ContactController extends Controller
      */
     public function index()
     {
-        //
+        return view('contacts.index', [
+            'data' => Contact::all() 
+        ]);
     }
 
     /**
@@ -45,7 +47,9 @@ class ContactController extends Controller
      */
     public function edit(Contact $contact)
     {
-        //
+        return view('contacts.edit', [
+            'data' => $contact
+        ]);
     }
 
     /**
@@ -53,7 +57,8 @@ class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
-        //
+        $contact->update($request->validated());
+        return redirect()->route('contacts.edit', $contact)->with('success', 'Contact updated successfully.');
     }
 
     /**
