@@ -23,7 +23,7 @@ class ContactController extends Controller
      */
     public function create()
     {
-        //
+        return view('contacts.create');
     }
 
     /**
@@ -31,7 +31,8 @@ class ContactController extends Controller
      */
     public function store(StoreContactRequest $request)
     {
-        //
+        Contact::create($request->validated());
+        return redirect()->route('contacts.create')->with('success', 'Contact create successfully.');
     }
 
     /**
