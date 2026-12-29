@@ -57,7 +57,8 @@ class ContactController extends Controller
      */
     public function update(UpdateContactRequest $request, Contact $contact)
     {
-        //
+        $contact->update($request->validated());
+        return redirect()->route('contacts.edit', $contact)->with('success', 'Contact updated successfully.');
     }
 
     /**
