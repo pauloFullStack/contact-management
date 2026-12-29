@@ -13,7 +13,9 @@ class ContactController extends Controller
      */
     public function index()
     {
-        //
+        return view('contacts.index', [
+            'data' => Contact::all() 
+        ]);
     }
 
     /**
@@ -45,7 +47,9 @@ class ContactController extends Controller
      */
     public function edit(Contact $contact)
     {
-        //
+        return view('contacts.edit', [
+            'data' => $contact
+        ]);
     }
 
     /**
