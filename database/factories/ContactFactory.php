@@ -17,7 +17,9 @@ class ContactFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => fake()->name(),
+            'contact' => fake()->unique()->numerify('9########'),
+            'email' => fake()->unique()->safeEmail(),
         ];
     }
 }
