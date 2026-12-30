@@ -25,7 +25,7 @@ class UpdateContactRequest extends FormRequest
             'id' => ['required', 'integer'],
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'phone' => ['required', 'string', 'max:20']
+            'contact' => ['required', 'string', 'digits_between:8,20']
         ];
     }
 }
