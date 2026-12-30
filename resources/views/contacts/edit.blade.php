@@ -1,3 +1,7 @@
+<div style="padding-right: 15px">
+    <a href="{{ route('contacts.index') }}">Back</a>
+</div>
+
 <div>
     <form action="{{ route('contacts.update', $data) }}" method="POST">
         @csrf
