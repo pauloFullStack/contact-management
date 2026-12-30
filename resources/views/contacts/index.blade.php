@@ -1,3 +1,7 @@
+<div style="padding-top: 15px;padding-bottom: 25px">
+    <a style="color: green" href="{{ route('contacts.create') }}" >Add contact</a>
+</div>
+
 <table style="align-content: left">
     <thead>
         <tr>
@@ -5,6 +9,7 @@
             <th>Email</th>
             <th>Phone</th>
             <th>Edit</th>
+            <th>Details</th>
             <th>Delete</th>
         </tr>
     </thead>
@@ -14,7 +19,8 @@
                 <td>{{ $contact->name }}</td>
                 <td>{{ $contact->email }}</td>
                 <td>{{ $contact->contact }}</td>
-                <td><a href="{{ route('contacts.edit', ['contact' => $contact]) }}" >Edit</a></td>
+                <td><a href="{{ route('contacts.edit', ['contact' => $contact]) }}" >Link</a></td>
+                <td><a href="{{ route('contacts.show', ['contact' => $contact]) }}" >Link</a></td>
                 <td>
                     <form action="{{ route('contacts.destroy', ['contact' => $contact]) }}" method="POST">
                         @csrf
