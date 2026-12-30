@@ -24,7 +24,7 @@ class StoreContactRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'contact' => ['required', 'string', 'max:20']
+            'contact' => ['required', 'string', 'digits_between:8,20']
         ];
     }
 }
